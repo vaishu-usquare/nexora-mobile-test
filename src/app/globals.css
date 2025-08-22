@@ -1,0 +1,120 @@
+/* Remove the Google Fonts @import since Next.js handles it */
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif; /* Use the Poppins variable */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #ededed;
+  }
+}
+
+body {
+  @apply font-sans;
+  color: var(--foreground);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+button{
+  cursor: pointer;
+}
+
+/* Custom loading animations */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Smooth page transitions */
+.page-transition {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.page-transition-enter {
+  opacity: 0;
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+}
+
+  /* -ms-overflow-style: none;
+  scrollbar-width: none;
+} */
+
+
+
+.custom-org-tree .react-organizational-chart-node {
+  margin: 0 12px 0 12px !important;
+  padding: 0 !important;
+}
+.custom-org-tree .react-organizational-chart-connector {
+  stroke-dasharray: 4, 4 !important;
+  stroke-width: 2px !important;
+  stroke: #22223B !important;
+  border-radius: 12px !important;
+}
+.custom-org-tree .react-organizational-chart-tree {
+  gap: 24px !important;
+}
+.react-organizational-chart-node {
+  margin: 0 12px 0 12px !important;
+  padding: 0 !important;
+}
+.react-organizational-chart-connector {
+  stroke-dasharray: 4, 4 !important;
+  stroke-width: 2px !important;
+  stroke: #22223B !important;
+  border-radius: 12px !important;
+}
+
+@media screen and (max-width: 600px) {
+  
+  .mobile_header{
+    padding: 16px;
+  }
+  .mobile_container{ padding-left: 16px; padding-right: 16px; }
+}
